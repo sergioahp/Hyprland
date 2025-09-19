@@ -1707,6 +1707,8 @@ static bool isWindowAvailableForCycle(WINDOWPTR pWindow, WINDOWPTR w, bool focus
 
 template <typename Iterator>
 static PHLWINDOW getWindowPred(Iterator cur, Iterator end, Iterator begin, const std::function<bool(const PHLWINDOW&)> PRED) {
+    // Skip the current window by starting search from next position
+    if (cur != end) ++cur;
     const auto IN_ONE_SIDE = std::find_if(cur, end, PRED);
     if (IN_ONE_SIDE != end)
         return *IN_ONE_SIDE;
